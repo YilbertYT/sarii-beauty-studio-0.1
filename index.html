@@ -33,7 +33,60 @@
                 confianza y una experiencia premium en cada visita.
             </p>
         </div>
-    </section>
+</section>
+
+    <section class="zigzag-gallery fade-in">
+
+    <h2>Nuestras instalaciones</h2>
+
+    <div class="zigzag-container">
+
+        <div class="zigzag-item">
+            <div class="zigzag-image">
+                <img src="images/Area de U.jpg" alt="Area de Manicure">
+            </div>
+
+            <div class="zigzag-text">
+                <h3>Diseños únicos</h3>
+                <p>
+                    Creamos diseños personalizados para resaltar tu estilo
+                    y personalidad.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="zigzag-item reverse">
+            <div class="zigzag-image">
+                <img src="images/fachada.jpg" alt="Trabajo de pestañas">
+            </div>
+
+            <div class="zigzag-text">
+                <h3>Cerca de ti</h3>
+                <p>
+                    Contamos con una ubicacion de facil acceso con parqueo
+                    privado asignado para tu comodidad y seguridad.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="zigzag-item">
+            <div class="zigzag-image">
+                <img src="images/Salon.jpeg" alt="Salon">
+            </div>
+
+            <div class="zigzag-text">
+                <h3>Nuestras instalaciones</h3>
+                <p>
+                    Con el mejor espacio diseñado con mucho cariño
+                    para darte la mejor atencion que mereces.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
 
     <!-- SERVICIOS -->
     <section class="services fade-in">
@@ -56,22 +109,68 @@
                 <p>Servicios de retoques para conservar tu look impecable.</p>
             </div>
 
+            <div class="card">
+                <h3>Micropigmentacion de cejas</h3>
+                <p>Tratamiento de maquillaje semipermanente que implanta pigmentos en la capa superficial de la piel mediante un dermografo</p>
+            </div>
+
         </div>
     </section>
+
+    
 
 <!-- CARRUSEL DE TRABAJOS -->
 <section class="carousel-section fade-in">
     <h2>Galería de Trabajos</h2>
+
     <div class="carousel">
-        <img class="carousel-img active" src="images/acrilicas.jpeg" >
-        <img class="carousel-img" src="images/pedicure smaltado.jpeg" >
-        <img class="carousel-img" src="images/pelo a pelo.jpeg" >
-        <img class="carousel-img" src="images/clases.jpeg" >
-        <img class="carousel-img" src="images/Diplomados.jpeg">
-</div>
-<p>Quieres ver mas? Sigueme en instagram.</p>
+
+        <button class="carousel-btn prev" aria-label="Imagen anterior">
+            &#10094;
+        </button>
+
+        <div class="carousel-container">
+
+            <img class="carousel-img active" src="images/acrilicas.jpeg" alt="Diseño de uñas acrílicas">
+
+            <img class="carousel-img" src="images/pedicure smaltado.jpeg" alt="Pedicure esmaltado">
+
+            <img class="carousel-img" src="images/pelo a pelo.jpeg" alt="Extensiones de pestañas pelo a pelo">
+
+            <img class="carousel-img" src="images/micropigmentacion.jpg" alt="Micropigmentacion">
+
+            <img class="carousel-img" src="images/clases.jpeg" alt="Clases de belleza">
+
+            <img class="carousel-img" src="images/Diplomados.jpeg" alt="Diplomados">
+
+
+        </div>
+
+        <button class="carousel-btn next" aria-label="Imagen siguiente">
+            &#10095;
+        </button>
+
+    </div>
+
+    <div class="carousel-indicators">
+        <span class="indicator active"></span>
+        <span class="indicator"></span>
+        <span class="indicator"></span>
+        <span class="indicator"></span>
+        <span class="indicator"></span>
+        <span class="indicator"></span>
+    </div>
+
+<!-- BOTONES DE REDES SOCIALES -->
+<p>¿Quieres ver mas? Sigueme en mis redes sociales.</p>
 <a href="https://www.instagram.com/sarii_beautystudio/" target="_blank" class="boton-instagram">
     Instagram
+</a>
+<a href="https://www.tiktok.com/@_sariimartinez2/" target="_blank" class="boton-tiktok">
+    Tiktok
+</a>
+<a href="https://www.facebook.com/makeupbysarii/" target="_blank" class="boton-facebook">
+    Facebook
 </a>
 
  <!-- SOBRE NOSOTROS -->
@@ -87,11 +186,13 @@
 <!-- CONTENEDOR DE DIPLOMAS -->
     <div class="contenedor-fotos">
   <img src="images/diploma1.jpeg" alt="Foto 1">
-  <img src="images/diploma2.jpeg" alt="Foto 2">
-  <img src="images/diploma3.jpeg" alt="Foto 3">
+  <img src="images/diploma3.jpeg" alt="Foto 2">
+  <img src="images/diploma2.jpg" alt="Foto 3">
   <img src="images/diploma4.jpeg" alt="Foto 4">
   <img src="images/diploma5.jpeg" alt="Foto 5">
 </div>
+
+
      
 </section>
      <section class="ubicacion">
@@ -102,7 +203,7 @@
             <h2>Visítanos</h2>
         </div>
 
-        <p>Pje. Dr. Mariano Samayoa, Colonia Médica,<br>San Salvador</p>
+        <p>Diag. Dr. Arturo Romero, Local 103, Colonia Médica,<br>San Salvador</p>
 
         <div class="horarios">
             <h3>Horarios de Atención</h3>
@@ -112,7 +213,7 @@
         </div>
 
         <!-- BOTÓN GOOGLE MAPS -->
-        <a href="https://maps.app.goo.gl/WxEdS9twCgssLW859"
+        <a href="https://maps.app.goo.gl/D8oaYmWcQ3uR8BVB9"
            target="_blank"
            class="btn-mapa">
            Búscanos en Google Maps
@@ -120,7 +221,6 @@
 
     </div>
 </section>
-
 
     <!-- FOOTER -->
     <footer>
@@ -151,19 +251,88 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const slides = document.querySelectorAll('.carousel-img');
-    let currentSlide = 0;
+    const zigzagItems = document.querySelectorAll(".zigzag-item");
 
-    function showNextSlide() {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
-    }
+    const zigzagObserver = new IntersectionObserver((entries) => {
 
-    setInterval(showNextSlide, 4000);
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.2
+    });
+
+
+    zigzagItems.forEach(item => {
+
+        zigzagObserver.observe(item);
+
+    });
 
 });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".carousel-img");
+    const indicators = document.querySelectorAll(".indicator");
+    const nextButton = document.querySelector(".carousel-btn.next");
+    const prevButton = document.querySelector(".carousel-btn.prev");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+
+        slides[currentSlide].classList.remove("active");
+        indicators[currentSlide].classList.remove("active");
+
+        currentSlide = index;
+
+        slides[currentSlide].classList.add("active");
+        indicators[currentSlide].classList.add("active");
+    }
+
+    nextButton.addEventListener("click", function () {
+
+        let nextSlide = currentSlide + 1;
+
+        if (nextSlide >= slides.length) {
+            nextSlide = 0;
+        }
+
+        showSlide(nextSlide);
+    });
+
+    prevButton.addEventListener("click", function () {
+
+        let previousSlide = currentSlide - 1;
+
+        if (previousSlide < 0) {
+            previousSlide = slides.length - 1;
+        }
+
+        showSlide(previousSlide);
+    });
+
+    indicators.forEach((indicator, index) => {
+
+        indicator.addEventListener("click", function () {
+            showSlide(index);
+        });
+
+    });
+
+});
+</script>
+
 
 </body>
 

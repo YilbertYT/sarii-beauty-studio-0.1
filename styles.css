@@ -14,9 +14,9 @@ body {
 
 /* HERO PREMIUM CON IMAGEN */
 .hero {
-    height: 90vh;
+    height: 65vh;
     background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
-                url("images/logo.bg.jpeg");
+                url("images/logo.bg2.jpeg");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -205,50 +205,400 @@ footer {
 }
 
 /*CAROUSEL DE IMAGENES DE TRABAJOS*/
-
 .carousel {
-    position: relative;
-    max-width: 380px;
-    height: 520px;
-    margin: 50px auto;
-    border-radius: 25px;
-    overflow: hidden;
-    background: linear-gradient(145deg, #ffffff, #f3eefc);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin: 30px auto;
+}
+
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(90%, 700px);
+    overflow: hidden;
 }
 
 .carousel-img {
-    position: absolute;
+    display: none;
     max-width: 100%;
-    max-height: 100%;
+    max-height: 600px;
+    width: auto;
+    height: auto;
     object-fit: contain;
-    object-position: center;
-    opacity: 0;
-    transition: opacity 1.2s ease-in-out;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .carousel-img.active {
-    opacity: 1;
+    display: block;
+}
+
+/* BOTONES */
+
+.carousel-btn {
+    position: relative;
+
+    width: 52px;
+    height: 52px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    color: #9b6b82;
+
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.15);
+
+    backdrop-filter: blur(8px);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 
-/* Contenedor de 5 fotos*/
-  .contenedor-fotos {
-    display: flex; /* Activa el diseño en fila */
-    justify-content: space-between; /* Separa las fotos equitativamente */
-    gap: 10px; /* Espacio opcional entre fotos */
-  }
+/* EFECTO AL PASAR EL MOUSE */
 
-  .contenedor-fotos img {
-    width: calc(20% - 10px); /* 100%/5 fotos - espacio */
-    height: auto; /* Mantiene la proporción */
-    object-fit: cover; /* Evita que la imagen se estire */
-  }
+.carousel-btn:hover {
+
+    background: #9b6b82;
+
+    color: white;
+
+    transform: scale(1.12);
+
+    box-shadow:
+        0 8px 22px rgba(155, 107, 130, 0.35);
+}
+
+
+/* EFECTO AL PRESIONAR */
+
+.carousel-btn:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* QUITAR EL EFECTO DE SELECCIÓN DEL NAVEGADOR */
+
+.carousel-btn:focus {
+
+    outline: none;
+
+}
+
+
+/* POSICIÓN DE LOS BOTONES */
+
+.carousel-btn.prev {
+    margin-right: 5px;
+}
+
+.carousel-btn.next {
+    margin-left: 5px;
+}
+
+
+/* =====================================
+   CELULAR
+===================================== */
 
 @media (max-width: 600px) {
+
+    .carousel-btn {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 20px;
+
+    }
+
+}
+
+
+/* CONTENEDOR DE DIPLOMAS*/
+  .contenedor-fotos {
+    display: flex;
+    justify-content: center; /* Centrado para que se vea más equilibrado */
+    flex-wrap: wrap;        /* Permite que bajen si no caben */
+    gap: 20px;              /* Espacio más generoso y elegante */
+    padding: 20px 0;
+}
+
+.contenedor-fotos img {
+    width: calc(20% - 20px); /* Ajustado al nuevo gap */
+    height: 500px;           /* Altura fija para uniformidad (opcional) */
+    object-fit: cover;
+    
+    /* Detalles estéticos */
+    border-radius: 15px;     /* Bordes redondeados modernos */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Sombra suave y profunda */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Sutil borde para definir la forma */
+    
+    /* Transición suave para el efecto hover */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+/* =====================================
+   GALERÍA ZIG-ZAG
+===================================== */
+
+.zigzag-gallery {
+    padding: 80px 20px;
+    background: #faf7fb;
+    overflow: hidden;
+}
+
+.zigzag-gallery h2 {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+
+/* CONTENEDOR */
+
+.zigzag-container {
+    width: min(1100px, 95%);
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 100px;
+}
+
+
+/* CADA ELEMENTO */
+
+.zigzag-item {
+    display: flex;
+    align-items: center;
+
+    gap: 70px;
+
+    width: 100%;
+}
+
+
+/* ELEMENTOS PARES CAMBIAN DE LADO */
+
+.zigzag-item.reverse {
+    flex-direction: row-reverse;
+}
+
+
+/* IMAGEN */
+
+.zigzag-image {
+    width: 55%;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.15);
+
+    flex-shrink: 0;
+}
+
+.zigzag-image img {
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    transition: transform 0.6s ease;
+}
+
+
+/* ZOOM AL PASAR EL MOUSE */
+
+.zigzag-image:hover img {
+    transform: scale(1.05);
+}
+
+
+/* TEXTO */
+
+.zigzag-text {
+    flex: 1;
+
+    text-align: left;
+}
+
+.zigzag-item.reverse .zigzag-text {
+    text-align: right;
+}
+
+.zigzag-text h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+.zigzag-text p {
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 800px) {
+
+    .zigzag-container {
+        gap: 70px;
+    }
+
+    .zigzag-item,
+    .zigzag-item.reverse {
+
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+    .zigzag-image {
+        width: 85%;
+    }
+
+    .zigzag-text,
+    .zigzag-item.reverse .zigzag-text {
+
+        width: 85%;
+
+        text-align: center;
+    }
+
+    .zigzag-text h3 {
+        font-size: 26px;
+    }
+}
+
+
+/* =====================================
+   CELULAR
+===================================== */
+
+@media (max-width: 500px) {
+
+    .zigzag-gallery {
+        padding: 60px 15px;
+    }
+
+    .zigzag-gallery h2 {
+        margin-bottom: 50px;
+    }
+
+    .zigzag-container {
+        width: 100%;
+        gap: 60px;
+    }
+
+    .zigzag-image {
+        width: 100%;
+        border-radius: 15px;
+    }
+
+    .zigzag-text,
+    .zigzag-item.reverse .zigzag-text {
+        width: 100%;
+    }
+
+    .zigzag-text h3 {
+        font-size: 24px;
+    }
+
+    .zigzag-text p {
+        font-size: 14px;
+    }
+}
+
+/* =====================================
+   ANIMACIÓN DE ENTRADA
+===================================== */
+
+.zigzag-item {
+    opacity: 0;
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+/* ENTRADA DESDE LA IZQUIERDA */
+
+.zigzag-item:nth-child(odd) {
+    transform: translateX(-100px);
+}
+
+
+/* ENTRADA DESDE LA DERECHA */
+
+.zigzag-item:nth-child(even) {
+    transform: translateX(100px);
+}
+
+
+/* CUANDO APARECE */
+
+.zigzag-item.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Efecto al pasar el ratón (Interacción elegante) */
+.contenedor-fotos img:hover {
+    transform: translateY(-8px) scale(1.02); /* Se eleva y crece un poco */
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15); /* La sombra se estira al "elevarse" */
+}
+
+@media (max-width: 900px) {
+    .contenedor-fotos img {
+        width: calc(45% - 10px); /* 2 fotos por fila en tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .contenedor-fotos {
+        gap: 15px;
+    }
+
+    .contenedor-fotos img {
+        width: 100%;    /* 1 foto por fila en móviles para que luzcan */
+        height: 200px;
+    }
 
     .location-card {
         padding: 40px 25px;
@@ -257,7 +607,6 @@ footer {
     .map-container iframe {
         height: 200px;
     }
-
 }
 
 
@@ -269,7 +618,7 @@ footer {
     justify-content: center;
     align-items: center;
     padding: 60px 20px;
-    background: linear-gradient(to bottom, #f3eefc, #3b0b88);
+    background: linear-gradient(to bottom, #fcfaff, #3b0b88);
 }
 
 .ubicacion-card {
@@ -310,6 +659,9 @@ footer {
     100% { transform: translateX(100%) rotate(25deg); }
 }
 
+
+/*CUADRO DE HORARIOS DE ATENCION*/
+
 .ubicacion-header {
     display: flex;
     justify-content: center;
@@ -336,7 +688,7 @@ footer {
 }
 
 .ubicacion p {
-    color: #ddd;
+    color: #070000;
     margin: 8px 0;
 }
 
@@ -345,7 +697,7 @@ footer {
 }
 
 .horarios h3 {
-    color: #b84dff;
+    color: #ffffff;
     margin-bottom: 10px;
 }
 
@@ -421,3 +773,42 @@ footer {
     box-shadow: 0 0 25px rgba(184, 77, 255, 0.8);
 }
 
+/*BOTON DE TIKTOK*/
+
+.boton-tiktok {
+ display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(45deg, #070000);
+    font-weight: bold;
+    transition: 0.3s ease;
+    box-shadow: 0 0 15px rgba(184, 77, 255, 0.5);
+}
+
+.boton-tiktok:hover {
+   transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(184, 77, 255, 0.8);
+}
+
+/*BOTON DE FACEBOOK*/
+
+.boton-facebook {
+ display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(45deg, #1200b1);
+    font-weight: bold;
+    transition: 0.3s ease;
+    box-shadow: 0 0 15px rgba(184, 77, 255, 0.5);
+}
+
+.boton-facebook:hover {
+   transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(184, 77, 255, 0.8);
+}
