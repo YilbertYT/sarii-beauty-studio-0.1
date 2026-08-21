@@ -337,29 +337,67 @@ footer {
 }
 
 
-/* CONTENEDOR DE DIPLOMAS*/
-  .contenedor-fotos {
+/* =====================================
+   CONTENEDOR DE DIPLOMAS
+===================================== */
+
+.contenedor-fotos {
     display: flex;
-    justify-content: center; /* Centrado para que se vea más equilibrado */
-    flex-wrap: wrap;        /* Permite que bajen si no caben */
-    gap: 20px;              /* Espacio más generoso y elegante */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
     padding: 20px 0;
 }
 
 .contenedor-fotos img {
-    width: calc(20% - 20px); /* Ajustado al nuevo gap */
-    height: 500px;           /* Altura fija para uniformidad (opcional) */
-    object-fit: cover;
-    
-    /* Detalles estéticos */
-    border-radius: 15px;     /* Bordes redondeados modernos */
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Sombra suave y profunda */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Sutil borde para definir la forma */
-    
-    /* Transición suave para el efecto hover */
-    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
-                box-shadow 0.4s ease;
+    width: calc(20% - 20px);
+    height: auto;
+
+    /* Mantiene la fotografía completa */
+    object-fit: contain;
+
+    background: transparent;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.1);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.2);
+
+    transition:
+        transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+        box-shadow 0.4s ease;
+
     cursor: pointer;
+}
+
+
+/* =====================================
+   TELÉFONOS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .contenedor-fotos {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 20px 15px;
+    }
+
+    .contenedor-fotos img {
+        width: 100%;
+        max-width: 450px;
+
+        /* MUY IMPORTANTE */
+        height: auto;
+
+        object-fit: contain;
+
+        border-radius: 15px;
+    }
 }
 
 /* =====================================
